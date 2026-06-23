@@ -14,4 +14,5 @@ class AppColors {
   // Textos
   static const textPrimary = Color(0xFF222222);
   static const textSecondary = Color(0xFF666666);
+  static const border = Color(0xFFCCCCCC);
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../shared/widgets/custom_button.dart';
+import './auth/loginScreen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -73,12 +74,12 @@ class WelcomeScreen extends StatelessWidget {
                   const SizedBox(height: 4),
 
                   const Text(
-                    'SEMINARIO',
+                    '"Nombre de la Institución"',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.title,
                   ),
 
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 20),
 
                   const Text(
                     '"Celebramos lo que fuimos,\n somos y seremos"',
@@ -86,7 +87,7 @@ class WelcomeScreen extends StatelessWidget {
                     style: AppTextStyles.subtitle,
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 50),
 
                   // Línea institucional
                   Row(
@@ -112,17 +113,17 @@ class WelcomeScreen extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 60),
+                  const SizedBox(height: 80),
 
                   // Botón principal
                   CustomButton(
                     text: 'Iniciar Sesión',
                     onPressed: () {
-                      // Temporalmente deshabilitado
+                      Navigator.push(context, MaterialPageRoute(builder: (_) =>  LoginScreen()));
                     },
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 30),
 
                   GestureDetector(
                     onTap: () {
