@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wininony/presentation/student/studentDashboard.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -114,6 +115,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         onPressed: () {
                           // Supabase Login
+
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => const StudentDashboard()));
+
+                          
                         },
                       ),
                     ],
