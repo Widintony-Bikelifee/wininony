@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
-import 'presentation/welcomeScreen.dart';
+import 'presentation/welcome_screen.dart';
 
 void main() {
   runApp(const MyApp());

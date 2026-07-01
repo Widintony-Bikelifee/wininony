@@ -3,7 +3,7 @@ import 'package:wininony/presentation/student/pages/attendanceStudent.dart';
 import 'package:wininony/presentation/student/pages/homeStudent.dart';
 import 'package:wininony/presentation/student/pages/messageStudent.dart';
 import 'package:wininony/presentation/student/pages/noteStudent.dart';
-import 'package:wininony/presentation/student/widgets/studentAppBar.dart';
+import 'package:wininony/shared/widgets/app_bar_global.dart';
 
 import '../../core/theme/app_colors.dart';
 
@@ -19,10 +19,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
   int currentPage = 0;
 
   final List<Widget> pages = const [
-    HomePage(),
-    NotesPage(),
-    AttendancePage(),
-    MessagesPage(),
+    HomePageStudent(),
+    NotesPageStudent(),
+    AttendancePageStudent(),
+    MessagesPageStudent(),
   ];
 
   Widget navItem(
@@ -37,7 +37,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         children: [
           Icon(
             icon,
-            color: Colors.white,
+            color: const Color.fromARGB(255, 0, 0, 0),
             size: 28,
           ),
           const SizedBox(height: 4),
@@ -56,8 +56,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: StudentAppBar(
-        userName: 'John Doe',
+      appBar: AppBarGlobal(
+        userName: 'Widinton Taimbud',
+        rolUser:"Estudiante"
       ),
 
       body: pages[currentPage],
