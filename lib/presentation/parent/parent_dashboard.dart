@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:wininony/presentation/parent/pages/attendance_parent.dart';
-import 'package:wininony/presentation/parent/pages/home_parent.dart';
-import 'package:wininony/presentation/parent/pages/note_parent.dart';
-import 'package:wininony/presentation/parent/pages/notification_parent.dart';
-import 'package:wininony/shared/widgets/app_bar_global.dart';
-
+import '../../core/theme/app_colors.dart';
+import '../../shared/widgets/app_bar_global.dart';
+import 'pages/home_parent.dart';
+import 'pages/note_parent.dart';
+import 'pages/attendance_parent.dart';
+import 'pages/notification_parent.dart';
+import 'pages/perfil_parent.dart';
+import 'pages/credencial_parent.dart';
 
 class ParentDashboard extends StatefulWidget {
   const ParentDashboard({super.key});
@@ -13,109 +15,48 @@ class ParentDashboard extends StatefulWidget {
   State<ParentDashboard> createState() => _ParentDashboardState();
 }
 
-class _ParentDashboardState extends State<ParentDashboard>{
-  int currentPage = 0;
+class _ParentDashboardState extends State<ParentDashboard> {
+  int _currentIndex = 0;
 
-
-  final List<Widget> pages = const [
+  final List<Widget> _pages = const [
     HomePageParent(),
     NoteParentPage(),
     AttendanceParentPage(),
     NotificationParentPage(),
-    
-    // Add your parent dashboard pages here
+    ProfilePage(),
+    CredencialParentPage(),
   ];
 
-  Widget navItem(
-    IconData icon,
-    String label,
-    VoidCallback onPressed,
-  ) {
-    return InkWell(
-      onTap: onPressed,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            icon,
-            color: const Color.fromARGB(255, 0, 0, 0),
-            size: 28,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 11,
-            ),
-          ),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const AppBarGlobal(
+        userName: 'María González',
+        rolUser: 'Acudiente',
+      ),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        selectedItemColor: AppColors.primaryRed,
+        unselectedItemColor: AppColors.textSecondary,
+        type: BottomNavigationBarType.fixed,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Inicio'),
+          BottomNavigationBarItem(icon: Icon(Icons.grade), label: 'Notas'),
+          BottomNavigationBarItem(icon: Icon(Icons.check), label: 'Asistencia'),
+          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notificaciones'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Perfil'),
+          BottomNavigationBarItem(icon: Icon(Icons.badge), label: 'Credencial'),
         ],
       ),
     );
   }
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBarGlobal(
-        userName: 'Widinton Taimbud',
-        rolUser: 'Padre',
-      ),
-      body: pages[currentPage],
-
-      bottomNavigationBar: Container(
-        height: 65,
-        color: Colors.blue,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            navItem(
-              Icons.home,
-              'Inicio',
-              (){
-                setState(() {
-                  currentPage = 0;
-                });
-              }
-            ),
-
-            navItem(
-              Icons.school,
-              'Notas',
-              (){
-                setState(() {
-                  currentPage = 1;
-                });
-              }
-            ),
-
-            navItem(
-              Icons.calendar_month,
-              'Asistencia',
-              (){
-                setState(() {
-                  currentPage = 2;
-                });
-              }
-            ),
-
-            navItem(
-              Icons.email,
-              'Notificaciones',
-              (){
-                setState(() {
-                  currentPage = 3;
-                });
-              }
-            )
-
-
-
-          ],
-        ),
-      )
-    );
-
-
-
-}
 }

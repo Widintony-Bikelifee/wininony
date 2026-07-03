@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "159317141396",
+    "project_id": "wininony-72269",
+    "storage_bucket": "wininony-72269.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159317141396:android:f5059fe2321195f1449181",
+        "android_client_info": {
+          "package_name": "com.example.wininony"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyQrGwV_XOzEYSF8bxAztLa_mw8Yk_yMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

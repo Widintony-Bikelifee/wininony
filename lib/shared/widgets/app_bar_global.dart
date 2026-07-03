@@ -21,14 +21,14 @@ class AppBarGlobal extends StatelessWidget
     Widget build(BuildContext context) {
       return AppBar(
         backgroundColor: Colors.white,
-        title:  Text("$rolUser",
+        title:  Text(rolUser,
           style: TextStyle(color: Colors.black),
 
         ),
         elevation: 3,
         leading: const OrganizationLogo(),
         actions: [
-          UserMenu(userName: userName),
+          UserMenu(userName: userName, rol: rolUser, context: context),
         ],
       );
     }

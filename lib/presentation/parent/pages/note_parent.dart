@@ -94,7 +94,7 @@ class _NoteParentPageState
             const SizedBox(height: 20),
 
             DropdownButtonFormField<String>(
-              value: selectedChild,
+              initialValue: selectedChild,
               decoration: InputDecoration(
                 labelText:
                     'Seleccionar estudiante',
@@ -128,7 +128,7 @@ class _NoteParentPageState
                     Axis.horizontal,
                 itemCount: periods.length,
                 separatorBuilder:
-                    (_, __) =>
+                    (_, _) =>
                         const SizedBox(
                           width: 8,
                         ),

@@ -74,7 +74,7 @@ class WelcomeScreen extends StatelessWidget {
                   const SizedBox(height: 4),
 
                   const Text(
-                    '"Nombre de la Institución"',
+                    'wininony',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.title,
                   ),
@@ -82,7 +82,7 @@ class WelcomeScreen extends StatelessWidget {
                   const SizedBox(height: 20),
 
                   const Text(
-                    '"Celebramos lo que fuimos,\n somos y seremos"',
+                    'Sistema de Administración Educativa',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.subtitle,
                   ),

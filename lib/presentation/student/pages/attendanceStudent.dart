@@ -65,7 +65,7 @@ class _AttendancePageState
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: periods.length,
-                separatorBuilder: (_, __) =>
+                separatorBuilder: (_, _) =>
                     const SizedBox(width: 8),
                 itemBuilder: (context, index) {
 
@@ -287,13 +287,13 @@ class _AttendancePageState
                                   fontWeight:
                                       FontWeight.bold,
                                   color:
-                                      record['status'] ==
-                                              'Presente'
+                                      record['status'] == 'Presente'
                                           ? Colors.green
-                                          : record['status'] ==
-                                                  'Ausente'
+                                          : record['status'] == 'Ausente'
                                               ? Colors.red
-                                              : Colors.orange,
+                                              : record['status'] == 'Excusado'
+                                                  ? Colors.deepPurple
+                                                  : Colors.orange,
                                 ),
                               ),
                             ],
